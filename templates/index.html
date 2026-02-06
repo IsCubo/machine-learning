@@ -1,0 +1,55 @@
+<!DOCTYPE html>  <!-- Define el tipo de documento como HTML5. -->
+<html>
+<head>
+  <title>Chatbot Mejorado</title>  <!-- Título de la página, que aparece en la pestaña del navegador. -->
+  
+  <style>
+    #chatbox {
+      width: 400px;  /* Establece el ancho del chatbox a 400 píxeles. */
+      height: 500px;  /* Establece la altura del chatbox a 500 píxeles. */
+      border: 1px solid black;  /* Añade un borde negro alrededor del chatbox. */
+      overflow-y: scroll;  /* Permite que el contenido del chatbox se desplace verticalmente cuando sea necesario. */
+    }
+    #user-input {
+      width: 350px;  /* Establece el ancho del campo de entrada de texto a 350 píxeles. */
+    }
+  </style>
+</head>
+<body>
+  <!-- Aquí es donde se muestran los mensajes del usuario y del bot. -->
+  <div id="chatbox"></div>  <!-- Div vacío que funcionará como el área donde se mostrarán los mensajes del usuario y del bot. -->
+
+  <!-- Campo de texto para que el usuario escriba sus mensajes. -->
+  <input type="text" id="user-input" placeholder="Escribe un mensaje..." 
+         onkeydown="if (event.key === 'Enter') sendMessage()" />  
+         <!-- Campo de entrada de texto. El atributo 'onkeydown' llama a la función 'sendMessage' cuando el usuario presiona la tecla Enter. -->
+
+  <!-- Botón para enviar mensajes manualmente. -->
+  <button onclick="sendMessage()">Enviar</button>  <!-- Botón que envía el mensaje cuando se hace clic. Llama a la función 'sendMessage'. -->
+
+  <script>
+    function sendMessage() {
+      const userInput = document.getElementById("user-input").value;  // Obtiene el valor escrito por el usuario en el campo de texto.
+      const chatbox = document.getElementById("chatbox");  // Obtiene el elemento 'chatbox' donde se mostrarán los mensajes.
+      
+      const userMessage = `<p><strong>Tú:</strong> ${userInput}</p>`;  // Crea una cadena de HTML que representa el mensaje del usuario.
+      chatbox.innerHTML += userMessage;  // Añade el mensaje del usuario al chatbox.
+      
+      document.getElementById("user-input").value = "";  // Limpia el campo de texto después de enviar el mensaje.
+
+      // Envía el mensaje del usuario al servidor Flask utilizando fetch.
+      fetch("/chat", {
+        method: "POST",  // Realiza una solicitud POST al servidor.
+        body: JSON.stringify({ message: userInput }),  // Convierte el mensaje del usuario a JSON y lo envía en la solicitud.
+        headers: { "Content-Type": "application/json" },  // Establece el encabezado para indicar que se está enviando JSON.
+      })
+      .then(response => response.json())  // Espera la respuesta del servidor en formato JSON.
+      .then(data => {  // Cuando llega la respuesta, realiza lo siguiente:
+        const botMessage = `<p><strong>Bot:</strong> ${data.bot_response}</p>`;  // Crea una cadena de HTML con el mensaje del bot.
+        chatbox.innerHTML += botMessage;  // Añade el mensaje del bot al chatbox.
+        chatbox.scrollTop = chatbox.scrollHeight;  // Desplaza automáticamente el chatbox hacia abajo para mostrar el último mensaje.
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+version: "3.1"
+
+intents:
+  - saludar           # El usuario dice hola o un saludo.
+  - despedirse        # El usuario se despide.
+  - pedir_informacion # El usuario solicita información sobre algo.
+  - pedir_ayuda       # El usuario pide asistencia o ayuda.
+  - agradecer         # El usuario agradece al bot.
+  - preguntar_estado  # El usuario pregunta cómo está el bot.
+  - responder_bien    # El usuario responde que está bien.
+  - responder_mal     # El usuario responde que está mal.
+
+entities:
+  - tipo_servicio     # Entidad que representa el tipo de servicio mencionado por el usuario.
+
+slots:
+  tipo_servicio:      # Slot que almacena el tipo de servicio mencionado.
+    type: text        # Define que el slot es de tipo texto.
+    mappings:
+      - type: from_text  # El valor del slot se llena con el texto que el usuario mencione.
+
+responses:
+  utter_saludo:
+    - text: "¡Hola! ¿Cómo te encuentras hoy?"  # Respuesta del bot al saludo del usuario.
+
+  utter_despedida:
+    - text: "¡Adiós! Espero que tengas un buen día."  # Respuesta cuando el usuario se despide.
+
+  utter_informacion:
+    - text: "Puedo proporcionarte información sobre nuestros servicios. ¿Qué te gustaría saber?"  # Respuesta para solicitudes de información.
+
+  utter_ayuda:
+    - text: "Estoy aquí para asistirte. ¿En qué necesitas ayuda?"  # Respuesta cuando el usuario pide ayuda.
+
+  utter_agradecimiento:
+    - text: "¡Gracias a ti! Siempre estoy aquí para lo que necesites."  # Respuesta cuando el usuario agradece.
+
+  utter_preguntar_estado:
+    - text: "¿Cómo estás?"  # Respuesta cuando el usuario pregunta cómo está el bot.
+
+  utter_responder_bien:
+    - text: "¡Me alegra que estés bien! Yo estoy aquí listo para ayudarte."  # Respuesta cuando el usuario dice que está bien.
+
+  utter_responder_mal:
+    - text: "Lo siento mucho, espero que te sientas mejor pronto. Estoy aquí si necesitas algo."  # Respuesta cuando el usuario dice que está mal.
+
+session_config:
+  session_expiration_time: 60  # La sesión expira después de 60 minutos de inactividad.
+  carry_over_slots_to_new_session: true  # Los slots se mantienen en la nueva sesión.

@@ -1,0 +1,57 @@
+version: "3.1"
+
+nlu:
+- intent: saludar  # Define el intent (intención) "saludar". El bot identificará que el usuario está saludando.
+  examples: |  # Lista de ejemplos de cómo un usuario podría expresar esta intención.
+    - hola            # El usuario podría decir "hola".
+    - buenos días     # Otro ejemplo de saludo.
+    - qué tal         # Otra forma de saludar.
+    - cómo estás      # Otra manera en que el usuario podría iniciar una conversación saludando.
+
+- intent: despedirse  # Define el intent "despedirse". El bot identificará que el usuario está diciendo adiós.
+  examples: |
+    - adiós           # El usuario podría decir "adiós" para despedirse.
+    - hasta luego     # Otra manera de despedirse.
+    - nos vemos       # Otra forma de decir adiós.
+    - chau            # Otra palabra común para decir adiós.
+
+- intent: pedir_informacion  # Define el intent "pedir_informacion". El bot identificará que el usuario está solicitando información.
+  examples: |
+      - ¿qué puedes hacer?                          # El usuario pregunta por las capacidades del bot.
+      - ¿qué servicios ofrecen?                     # El usuario solicita información sobre los servicios.
+      - cuéntame sobre los servicios                # Otra forma de pedir información.
+      - me gustaría saber más sobre tus servicios   # Otra manera de pedir detalles sobre los servicios.
+
+- intent: pedir_ayuda  # Define el intent "pedir_ayuda". El bot identificará que el usuario está pidiendo asistencia.
+  examples: |
+  - necesito ayuda          # El usuario solicita ayuda directamente.
+  - ¿me puedes ayudar?      # El usuario pregunta si el bot puede ofrecer ayuda.
+  - necesito asistencia     # Otra forma de pedir asistencia.
+  - ¿puedes asistirme?      # Otra manera de solicitar ayuda o asistencia.
+
+- intent: agradecer  # Define el intent "agradecer". El bot identificará que el usuario está expresando agradecimiento.
+  examples: |
+    - gracias               # El usuario da las gracias.
+    - muchas gracias        # Una forma más enfática de agradecer.
+    - te lo agradezco       # Otra manera de expresar gratitud.
+    - qué amable            # Expresión de agradecimiento por amabilidad.
+
+- intent: preguntar_estado  # Define el intent "preguntar_estado". El usuario pregunta cómo está el bot.
+  examples: |
+    - cómo estás            # El usuario pregunta directamente "cómo estás".
+    - como estas            # Variación de la misma pregunta sin acento.
+    - ¿cómo te encuentras?  # Otra manera de preguntar por el estado del bot.
+    - ¿qué tal estás?       # Otra forma de preguntar cómo se encuentra el bot.
+
+- intent: responder_bien  # Define el intent "responder_bien". El usuario responde que está bien.
+  examples: |
+    - bien y tú                 # El usuario responde que está bien y devuelve la pregunta.
+    - bien, ¿y tú cómo estás?   # Una versión más completa de la misma respuesta.
+    - estoy bien y tú           # Otra manera de decir que está bien y preguntar por el bot.
+
+- intent: responder_mal  # Define el intent "responder_mal". El usuario responde que está mal.
+  examples: |
+    - mal                     # El usuario dice simplemente que está mal.
+    - mal y tú                # El usuario responde que está mal y devuelve la pregunta.
+    - mal, ¿y tú cómo estás?  # Otra manera de responder que está mal y preguntar por el bot.
+    - estoy mal y tú          # Otra manera de expresar que no se encuentra bien.

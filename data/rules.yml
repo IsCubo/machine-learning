@@ -1,0 +1,38 @@
+version: "3.1"
+
+rules:
+
+- rule: regla para saludo   # Nombre descriptivo de la regla que maneja el caso cuando el usuario saluda.
+  steps:                    # Define los pasos que el bot seguirá cuando se active esta regla.
+    - intent: saludar       # El usuario tiene la intención de saludar (intent saludar detectado).
+    - action: utter_saludo  # El bot responde con el mensaje definido en "utter_saludo".
+
+- rule: regla para despedida  # Nombre de la regla que se activa cuando el usuario se despide.
+  steps:
+    - intent: despedirse      # El usuario tiene la intención de despedirse.
+    - action: utter_despedida # El bot responde con el mensaje definido en "utter_despedida".
+
+- rule: regla para pedir informacion  # Nombre de la regla para cuando el usuario pide información.
+  steps:
+    - intent: pedir_informacion # El usuario solicita información (intent pedir_informacion).
+    - action: utter_informacion # El bot responde con el mensaje definido en "utter_informacion".
+
+- rule: regla para pedir ayuda  # Nombre de la regla que maneja la solicitud de ayuda por parte del usuario.
+  steps:
+    - intent: pedir_ayuda # El usuario pide ayuda (intent pedir_ayuda detectado).
+    - action: utter_ayuda # El bot responde con el mensaje definido en "utter_ayuda".
+
+- rule: regla para preguntar cómo estás  # Regla para cuando el usuario pregunta cómo está el bot.
+  steps:
+    - intent: preguntar_estado        # El usuario tiene la intención de preguntar cómo está el bot.
+    - action: utter_preguntar_estado  # El bot responde con el mensaje definido en "utter_preguntar_estado".
+
+- rule: regla para responder bien  # Regla que maneja la respuesta del usuario indicando que está bien.
+  steps:
+    - intent: responder_bien        # El usuario responde que está bien (intent responder_bien).
+    - action: utter_responder_bien  # El bot responde con el mensaje definido en "utter_responder_bien".
+
+- rule: regla para responder mal  # Regla que maneja la respuesta del usuario indicando que está mal.
+  steps:
+    - intent: responder_mal          # El usuario responde que está mal (intent responder_mal).
+    - action: utter_responder_mal    # El bot responde con el mensaje definido en "utter_responder_mal".
