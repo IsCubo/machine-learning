@@ -1,4 +1,5 @@
 # Python-generated files
+.rasa/
 __pycache__/
 *.py[oc]
 build/
@@ -11,3 +12,5 @@ wheels/
 
 # Environment variables
 .env
+story_graph.dot
+graph.html

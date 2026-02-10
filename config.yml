@@ -18,15 +18,15 @@ pipeline:   # Define el pipeline de procesamiento de lenguaje natural (NLU).
 #   - name: RegexFeaturizer
 #   - name: LexicalSyntacticFeaturizer
   - name: CountVectorsFeaturizer    # Convierte el texto en vectores numéricos para poder ser procesado por el modelo.
-#   - name: CountVectorsFeaturizer
-#     analyzer: char_wb
-#     min_ngram: 1
-#     max_ngram: 4
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 3
+    max_ngram: 4
   - name: DIETClassifier            # Un clasificador que detecta tanto intenciones como entidades en el texto de manera simultánea.
-#     epochs: 100
+    epochs: 100
   - name: EntitySynonymMapper       # Mapea sinónimos de las entidades
   - name: ResponseSelector          # Selecciona la respuesta más adecuada basándose en la intención que se ha reconocido.
-#     epochs: 100
+    epochs: 100
 #   - name: FallbackClassifier
 #     threshold: 0.3
 #     ambiguity_threshold: 0.1

@@ -1,35 +1,80 @@
 version: "3.1"
 
-stories:  # Comienza la sección que define las historias, que son secuencias de interacciones entre el usuario y el bot.
+stories:
 
-  - story: saludo y respuesta  # Historia que describe una conversación donde el usuario saluda y sigue varias interacciones.
-    steps:  # Define los pasos de esta historia, o sea, las acciones e intents que ocurren.
-      - intent: saludar                # Primer paso: el usuario saluda.
-      - action: utter_saludo           # El bot responde con la acción 'utter_saludo', que es un mensaje de saludo.
-      - intent: preguntar_estado       # El usuario pregunta cómo está el bot.
-      - action: utter_preguntar_estado # El bot responde preguntando "¿Cómo estás?".
-      - intent: responder_bien         # El usuario responde que está bien.
-      - action: utter_responder_bien   # El bot responde con alegría porque el usuario está bien.
-      - intent: responder_mal          # El usuario indica que no está bien (en una conversación diferente).
-      - action: utter_responder_mal    # El bot responde con un mensaje de apoyo cuando el usuario dice que está mal.
-
-  - story: pedir informacion  # Historia que describe cuando el usuario solicita información.
+  - story: info_general_camara  # Usuario busca información general sobre la Cámara
     steps:
-      - intent: pedir_informacion      # El usuario solicita información.
-      - action: utter_informacion      # El bot responde proporcionando información con 'utter_informacion'.
+      - intent: info_camara_barranquilla
+      - action: utter_info_camara_barranquilla
+      - intent: servicios_camara
+      - action: utter_servicios_camara
 
-  - story: pedir ayuda  # Historia donde el usuario pide ayuda.
+  - story: informacion_servicios  # Flujo completo de información sobre servicios
     steps:
-      - intent: pedir_ayuda       # El usuario pide ayuda o asistencia.
-      - action: utter_ayuda       # El bot responde ofreciendo su ayuda con la acción 'utter_ayuda'.
+      - intent: servicios_camara
+      - action: utter_servicios_camara
+      - intent: registro_empresa
+      - action: utter_registro_empresa
+      - intent: costo_servicios
+      - action: utter_costo_servicios
 
-  - story: agradecer  # Historia para cuando el usuario agradece al bot.
+  - story: ubicacion_y_contacto  # Usuario pregunta por ubicación y luego contacto
     steps:
-      - intent: agradecer             # El usuario expresa su gratitud.
-      - action: utter_agradecimiento  # El bot responde con un agradecimiento usando 'utter_agradecimiento'.
+      - intent: ubicacion_camara
+      - action: utter_ubicacion_camara
+      - intent: contacto_camara
+      - action: utter_contacto_camara
 
-  - story: despedida  # Historia para cuando el usuario se despide.
+  - story: proceso_registro_empresa  # Flujo completo para registro de empresa
     steps:
-      - intent: despedirse        # El usuario se despide.
-      - action: utter_despedida   # El bot responde con un mensaje de despedida utilizando 'utter_despedida'.
+      - intent: registro_empresa
+      - action: utter_registro_empresa
+      - intent: costo_servicios
+      - action: utter_costo_servicios
+      - intent: horarios_atencion
+      - action: utter_horarios_atencion
+      - intent: agradecer
+      - action: utter_agradecer
 
+  - story: renovacion_matricula_flow  # Flujo para renovación de matrícula
+    steps:
+      - intent: renovacion_matricula
+      - action: utter_renovacion_matricula
+      - intent: costo_servicios
+      - action: utter_costo_servicios
+
+  - story: certificado_existencia_flow  # Flujo para certificado de existencia
+    steps:
+      - intent: certificado_existencia
+      - action: utter_certificado_existencia
+      - intent: costo_servicios
+      - action: utter_costo_servicios
+
+  - story: informacion_completa  # Usuario quiere información completa
+    steps:
+      - intent: info_camara_barranquilla
+      - action: utter_info_camara_barranquilla
+      - intent: servicios_camara
+      - action: utter_servicios_camara
+      - intent: horarios_atencion
+      - action: utter_horarios_atencion
+      - intent: ubicacion_camara
+      - action: utter_ubicacion_camara
+      - intent: contacto_camara
+      - action: utter_contacto_camara
+      - intent: agradecer
+      - action: utter_agradecer
+
+  - story: saludo_y_consulta_camara  # Usuario saluda y pregunta sobre la Cámara
+    steps:
+      - intent: saludar
+      - action: utter_saludo
+      - intent: info_camara_barranquilla
+      - action: utter_info_camara_barranquilla
+
+  - story: consulta_y_despedida  # Usuario consulta y se despide
+    steps:
+      - intent: contacto_camara
+      - action: utter_contacto_camara
+      - intent: despedirse
+      - action: utter_despedida

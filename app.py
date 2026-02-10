@@ -7,7 +7,7 @@ app = Flask(__name__)
 def hello():
     return render_template("index.html")
 
-@app.route("/chat", ["POST"])
+@app.route("/chat", methods=["POST"])
 def chat():
     message = request.json.get("message")
     rasa_response = requests.post(
@@ -23,4 +23,4 @@ def chat():
     return jsonify({"bot_response" : bot_message})
 
 if __name__ == "__main__":
-    app.run(port=8000, debug=true)
+    app.run(port=8001, debug=True)

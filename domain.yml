@@ -1,49 +1,84 @@
-version: "3.1"
-
+version: '3.1'
 intents:
-  - saludar           # El usuario dice hola o un saludo.
-  - despedirse        # El usuario se despide.
-  - pedir_informacion # El usuario solicita información sobre algo.
-  - pedir_ayuda       # El usuario pide asistencia o ayuda.
-  - agradecer         # El usuario agradece al bot.
-  - preguntar_estado  # El usuario pregunta cómo está el bot.
-  - responder_bien    # El usuario responde que está bien.
-  - responder_mal     # El usuario responde que está mal.
-
+- agradecer
+- certificado_existencia
+- contacto_camara
+- costo_servicios
+- despedirse
+- horarios_atencion
+- info_camara_barranquilla
+- mencionar_servicio
+- preguntar_estado
+- registro_empresa
+- renovacion_matricula
+- responder_bien
+- responder_mal
+- saludar
+- servicios_camara
+- ubicacion_camara
 entities:
-  - tipo_servicio     # Entidad que representa el tipo de servicio mencionado por el usuario.
-
+- tipo_servicio
+- documento
+- numero_telefono
+- email
 slots:
-  tipo_servicio:      # Slot que almacena el tipo de servicio mencionado.
-    type: text        # Define que el slot es de tipo texto.
+  tipo_servicio:
+    type: text
     mappings:
-      - type: from_text  # El valor del slot se llena con el texto que el usuario mencione.
-
+    - type: from_text
+  documento:
+    type: text
+    mappings:
+    - type: from_text
 responses:
   utter_saludo:
-    - text: "¡Hola! ¿Cómo te encuentras hoy?"  # Respuesta del bot al saludo del usuario.
-
+  - text: Bienvenido a la Cámara de Comercio de Barranquilla. ¿En qué puedo ayudarte hoy?
+  - text: Hola, soy el asistente virtual de la Cámara de Comercio de Barranquilla. ¿Qué información necesitas?
+  - text: Saludos. Estoy aquí para ayudarte con información sobre la Cámara de Comercio de Barranquilla. ¿Cómo puedo asistirte?
+  utter_agradecer:
+  - text: De nada, ¡estoy aquí para ayudarte!
+  - text: Si necesitas más información, no dudes en preguntar.
+  - text: Siempre es un placer ayudarte.
   utter_despedida:
-    - text: "¡Adiós! Espero que tengas un buen día."  # Respuesta cuando el usuario se despide.
-
-  utter_informacion:
-    - text: "Puedo proporcionarte información sobre nuestros servicios. ¿Qué te gustaría saber?"  # Respuesta para solicitudes de información.
-
-  utter_ayuda:
-    - text: "Estoy aquí para asistirte. ¿En qué necesitas ayuda?"  # Respuesta cuando el usuario pide ayuda.
-
-  utter_agradecimiento:
-    - text: "¡Gracias a ti! Siempre estoy aquí para lo que necesites."  # Respuesta cuando el usuario agradece.
-
-  utter_preguntar_estado:
-    - text: "¿Cómo estás?"  # Respuesta cuando el usuario pregunta cómo está el bot.
-
-  utter_responder_bien:
-    - text: "¡Me alegra que estés bien! Yo estoy aquí listo para ayudarte."  # Respuesta cuando el usuario dice que está bien.
-
-  utter_responder_mal:
-    - text: "Lo siento mucho, espero que te sientas mejor pronto. Estoy aquí si necesitas algo."  # Respuesta cuando el usuario dice que está mal.
-
+  - text: Gracias por contactar a la Cámara de Comercio de Barranquilla. Que tengas un excelente día.
+  - text: Ha sido un placer ayudarte. No dudes en consultarnos cuando lo necesites. Adiós.
+  - text: Espero haber sido de gran ayuda. Vuelve cuando necesites más información. Hasta pronto.
+  utter_info_camara_barranquilla:
+  - text: La Cámara de Comercio de Barranquilla es una institución gremial que apoya el desarrollo empresarial del Atlántico. Ofrece servicios de registro, certificación, asesoría y capacitación a empresarios y emprendedores.
+  - text: Somos la Cámara de Comercio de Barranquilla, una entidad que promueve el crecimiento empresarial en la región a través de servicios legales, financieros y de desarrollo empresarial.
+  utter_servicios_camara:
+  - text: 'Nuestros principales servicios incluyen: Registro y constitución de empresas, Renovación de matrícula mercantil, Certificados de existencia y representación, Registro de marcas y patentes, Asesoría empresarial, Capacitación y formación, Conciliación y arbitraje, Libros de registro mercantil.'
+  - text: 'Ofrecemos servicios integrales para empresas: desde la constitución hasta la certificación, pasando por asesoría legal, financiera y de gestión empresarial.'
+  utter_horarios_atencion:
+  - text: 'Nuestro horario de atención es: Lunes a viernes de 8:00 AM a 12:30 PM y de 2:00 PM a 5:30 PM. Sábados de 9:00 AM a 12:00 PM. Estamos ubicados en la Cra. 54 #80-108, Barranquilla.'
+  - text: Atendemos de lunes a viernes en jornada continua de 8:00 AM a 5:30 PM con un descanso de 12:30 PM a 2:00 PM. Los sábados atendemos hasta el mediodía.
+  utter_ubicacion_camara:
+  - text: 'Estamos ubicados en Carrera 54 #80-108, Barrio El Prado, Barranquilla, Atlántico. Puedes llegar fácilmente en transporte público o privado.'
+  - text: 'Nuestra dirección es Cra. 54 #80-108, Barranquilla. Contamos con estacionamiento propio y estamos cerca de varias rutas de transporte público.'
+  utter_contacto_camara:
+  - text: 'Puedes contactarnos al teléfono: (5) 319 7700, Email: info@ccb.org.co, Web: www.ccb.org.co, WhatsApp: +57 300 123 4567'
+  - text: 'Para comunicarte con nosotros: Teléfono fijo: (5) 319 7700, Línea nacional: 01 8000 123 456, Email: info@ccb.org.co, Redes sociales: @CamaradeBarranquilla'
+  utter_registro_empresa:
+  - text: 'Para registrar tu empresa necesitas: 1. Formulario de inscripción, 2. Copia de cédula de los representantes, 3. Certificado de existencia y representación, 4. Comprobante de pago de derechos, 5. Documento de constitución. El proceso toma aproximadamente 3-5 días hábiles.'
+  - text: 'El registro empresarial requiere: identificación de los socios, documento de constitución, formulario de inscripción y pago de tarifas. Te puedo guiar paso a paso si lo deseas.'
+  utter_renovacion_matricula:
+  - text: 'La renovación de matrícula mercantil se realiza anualmente durante el primer trimestre. Necesitas: 1. Formulario de renovación, 2. Pago de renovación, 3. Estados financieros del año anterior, 4. Certificado de paz y salvo. El costo varía según el capital de la empresa.'
+  - text: Debes renovar tu matrícula cada año entre enero y marzo. Requiere formulario de renovación, comprobante de pago y estados financieros. El valor depende del activo de tu empresa.
+  utter_certificado_existencia:
+  - text: 'Para obtener tu certificado de existencia y representación: 1. Presenta tu cédula o NIT, 2. Paga el valor correspondiente, 3. Solicita el certificado en ventanilla o en línea, 4. Recibe tu documento el mismo día. El costo es de aproximadamente $50.000.'
+  - text: El certificado de existencia se expide inmediatamente. Necesitas identificación y pago del servicio. También puedes solicitarlo en línea a través de nuestra plataforma virtual.
+  utter_costo_servicios:
+  - text: 'Nuestros costos aproximados son: Registro empresa: desde $200.000, Renovación matrícula: desde $80.000, Certificado existencia: $50.000, Registro marca: desde $300.000. Los precios pueden variar según el capital y tipo de servicio.'
+  - text: Las tarifas dependen del tipo de trámite y el capital de tu empresa. Te puedo dar una cotización exacta si me dices qué servicio específico necesitas.
 session_config:
-  session_expiration_time: 60  # La sesión expira después de 60 minutos de inactividad.
-  carry_over_slots_to_new_session: true  # Los slots se mantienen en la nueva sesión.
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+actions:
+- utter_despedida
+- utter_registro_empresa
+- utter_agradecer
+- utter_horarios_atencion
+- utter_costo_servicios
+- utter_servicios_camara
+- utter_saludo
+- action_responder_servicio

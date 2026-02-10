@@ -1,57 +1,196 @@
 version: "3.1"
-
 nlu:
-- intent: saludar  # Define el intent (intención) "saludar". El bot identificará que el usuario está saludando.
-  examples: |  # Lista de ejemplos de cómo un usuario podría expresar esta intención.
+- intent: saludar
+  examples: |
     - hola            # El usuario podría decir "hola".
     - buenos días     # Otro ejemplo de saludo.
     - qué tal         # Otra forma de saludar.
     - cómo estás      # Otra manera en que el usuario podría iniciar una conversación saludando.
-
-- intent: despedirse  # Define el intent "despedirse". El bot identificará que el usuario está diciendo adiós.
+    - buen día        # Saludo formal.
+    - saludos         # Saludo casual.
+    - hola
+    - que mas
+    - Hola
+- intent: despedirse
   examples: |
     - adiós           # El usuario podría decir "adiós" para despedirse.
     - hasta luego     # Otra manera de despedirse.
     - nos vemos       # Otra forma de decir adiós.
     - chau            # Otra palabra común para decir adiós.
-
-- intent: pedir_informacion  # Define el intent "pedir_informacion". El bot identificará que el usuario está solicitando información.
+    - me voy          # Indica que se retira.
+    - hasta pronto    # Despedida común.
+    - chaito
+    - hasta luego
+- intent: pedir_informacion
   examples: |
-      - ¿qué puedes hacer?                          # El usuario pregunta por las capacidades del bot.
-      - ¿qué servicios ofrecen?                     # El usuario solicita información sobre los servicios.
-      - cuéntame sobre los servicios                # Otra forma de pedir información.
-      - me gustaría saber más sobre tus servicios   # Otra manera de pedir detalles sobre los servicios.
-
-- intent: pedir_ayuda  # Define el intent "pedir_ayuda". El bot identificará que el usuario está pidiendo asistencia.
+    - ¿qué puedes hacer?                          # El usuario pregunta por las capacidades del bot.
+    - ¿qué servicios ofrecen?                     # El usuario solicita información sobre los servicios.
+    - cuéntame sobre los servicios                # Otra forma de pedir información.
+    - me gustaría saber más sobre tus servicios   # Otra manera de pedir detalles sobre los servicios.
+- intent: pedir_ayuda
   examples: |
-  - necesito ayuda          # El usuario solicita ayuda directamente.
-  - ¿me puedes ayudar?      # El usuario pregunta si el bot puede ofrecer ayuda.
-  - necesito asistencia     # Otra forma de pedir asistencia.
-  - ¿puedes asistirme?      # Otra manera de solicitar ayuda o asistencia.
-
-- intent: agradecer  # Define el intent "agradecer". El bot identificará que el usuario está expresando agradecimiento.
+    - necesito ayuda          # El usuario solicita ayuda directamente.
+    - ¿me puedes ayudar?      # El usuario pregunta si el bot puede ofrecer ayuda.
+    - necesito asistencia     # Otra forma de pedir asistencia.
+    - ¿puedes asistirme?      # Otra manera de solicitar ayuda o asistencia.
+- intent: agradecer
   examples: |
     - gracias               # El usuario da las gracias.
     - muchas gracias        # Una forma más enfática de agradecer.
     - te lo agradezco       # Otra manera de expresar gratitud.
     - qué amable            # Expresión de agradecimiento por amabilidad.
-
-- intent: preguntar_estado  # Define el intent "preguntar_estado". El usuario pregunta cómo está el bot.
+    - gracias por todo      # Expresión de agradecimiento completo.
+    - gracias por la información # Expresión de agradecimiento por la información.
+    - gracias
+    - ok muchas gracias
+- intent: preguntar_estado
   examples: |
     - cómo estás            # El usuario pregunta directamente "cómo estás".
     - como estas            # Variación de la misma pregunta sin acento.
     - ¿cómo te encuentras?  # Otra manera de preguntar por el estado del bot.
     - ¿qué tal estás?       # Otra forma de preguntar cómo se encuentra el bot.
-
-- intent: responder_bien  # Define el intent "responder_bien". El usuario responde que está bien.
+- intent: responder_bien
   examples: |
     - bien y tú                 # El usuario responde que está bien y devuelve la pregunta.
     - bien, ¿y tú cómo estás?   # Una versión más completa de la misma respuesta.
     - estoy bien y tú           # Otra manera de decir que está bien y preguntar por el bot.
-
-- intent: responder_mal  # Define el intent "responder_mal". El usuario responde que está mal.
+    - estoy bien gracias        # Otra manera de decir que está bien y agradecer.
+- intent: responder_mal
   examples: |
     - mal                     # El usuario dice simplemente que está mal.
     - mal y tú                # El usuario responde que está mal y devuelve la pregunta.
     - mal, ¿y tú cómo estás?  # Otra manera de responder que está mal y preguntar por el bot.
     - estoy mal y tú          # Otra manera de expresar que no se encuentra bien.
+    - estoy mal gracias       # Otra manera de expresar que no se encuentra bien y agradecer.
+- intent: info_camara_barranquilla
+  examples: |
+    - ¿qué es la cámara de comercio de barranquilla?
+    - información cámara de comercio barranquilla
+    - cuéntame sobre la cámara de comercio de barranquilla
+    - qué hace la cámara de comercio de barranquilla
+    - cámara de comercio barranquilla funciones
+    - qué es la ccb barranquilla
+    - cámara de comercio del atlántico
+    - quiero hacer un [registro de empresa](tipo_servicio)
+    - necesito información sobre [matrícula mercantil](tipo_servicio)
+    - quiero [renovar mi matrícula](tipo_servicio)
+- intent: servicios_camara
+  examples: |
+    - ¿qué servicios ofrece la cámara de comercio?
+    - servicios cámara de comercio barranquilla
+    - qué puedo hacer en la cámara de comercio
+    - trámites cámara de comercio barranquilla
+    - servicios que ofrece la cámara
+    - qué trámites se hacen en cámara de comercio
+    - quiero información sobre [registro de empresa](tipo_servicio)
+    - necesito hacer una [renovación de matrícula](tipo_servicio)
+    - quiero sacar un [certificado de existencia](tipo_servicio)
+    - me interesa el [registro de empresa](tipo_servicio)
+    - que servicios ofrecen?
+    - guiame paso a paso
+    - Que servicios tienen?
+- intent: horarios_atencion
+  examples: |
+    - ¿a qué hora abre la cámara de comercio?
+    - horarios cámara de comercio barranquilla
+    - qué días atiende la cámara de comercio
+    - horario de atención cámara de comercio
+    - a qué hora cierra la cámara de comercio
+    - cuándo abre la cámara de comercio
+    - a que horas atienden?
+- intent: ubicacion_camara
+  examples: |
+    - ¿dónde queda la cámara de comercio de barranquilla?
+    - dirección cámara de comercio barranquilla
+    - cómo llegar a la cámara de comercio
+    - ubicación cámara de comercio
+    - dirección de la cámara de comercio
+    - dónde está la ccb barranquilla
+- intent: contacto_camara
+  examples: |
+    - ¿cuál es el teléfono de la cámara de comercio?
+    - contacto cámara de comercio barranquilla
+    - teléfono cámara de comercio
+    - email cámara de comercio barranquilla
+    - cómo contactar a la cámara de comercio
+    - número de teléfono ccb barranquilla
+- intent: registro_empresa
+  examples: |
+    - ¿cómo registrar una empresa en cámara de comercio?
+    - registro de empresa barranquilla
+    - constitución de empresa cámara de comercio
+    - qué necesito para registrar mi negocio
+    - tramites para crear una empresa
+    - cómo constituir una empresa
+    - quiero registrar mi empresa
+    - guiame paso a paso
+    - quiero registrar mi empresa, [que debo](tipo_servicio) hacer?
+    - que debo hacer para registrar [mi empresa](tipo_servicio)?
+    - si quiero registrar mi [empresa](tipo_servicio), [que debo](tipo_servicio) hacer?
+- intent: renovacion_matricula
+  examples: |
+    - ¿cómo renovar la matrícula mercantil?
+    - renovación matrícula cámara de comercio
+    - cuándo renovar matrícula mercantil
+    - trámite renovación matrícula
+    - qué necesito para renovar matrícula
+    - renovar matrícula mercantil barranquilla
+- intent: certificado_existencia
+  examples: |
+    - ¿cómo obtener certificado de existencia?
+    - certificado de existencia y representación
+    - sacar certificado cámara de comercio
+    - dónde pido certificado de existencia
+    - trámite certificado de existencia
+    - cómo sacar certificado de existencia
+- intent: costo_servicios
+  examples: |
+    - ¿cuánto cuesta registrar una empresa?
+    - costo servicios cámara de comercio
+    - precios trámites cámara de comercio
+    - cuánto cuesta la matrícula mercantil
+    - tarifas cámara de comercio barranquilla
+    - valor de los servicios
+    - cuanto valdria registrar mi empresa?
+    - cuanto vale registrar mi empresa?
+- intent: mencionar_servicio
+  examples: |
+    - registro de empresa
+    - quiero registro de empresa
+    - necesito registro de empresa
+    - matrícula mercantil
+    - quiero matrícula mercantil
+    - renovar matrícula mercantil
+    - certificado de existencia
+    - quiero certificado de existencia
+    - renovación de matrícula
+    - necesito renovación de matrícula
+- regex: email
+  examples: |
+    - [a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}
+- regex: numero_telefono
+  examples: |
+    - \(\d{3}\)\s*\d{3}-\d{4}
+    - \d{3}-\d{3}-\d{4}
+    - \d{7,10}
+- lookup: tipo_servicio
+  examples: |
+    - registro de empresa
+    - matrícula mercantil
+    - certificado de existencia
+    - renovación de matrícula
+    - constitución de sociedad
+    - registro de marca
+    - certificado de representación
+    - libro de registro
+    - acta de asamblea
+- lookup: documento
+  examples: |
+    - cédula
+    - cédula de ciudadanía
+    - pasaporte
+    - cédula de extranjería
+    - NIT
+    - RUT
+    - certificado de existencia
+    - matrícula mercantil

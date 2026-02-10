@@ -2,37 +2,67 @@ version: "3.1"
 
 rules:
 
-- rule: regla para saludo   # Nombre descriptivo de la regla que maneja el caso cuando el usuario saluda.
-  steps:                    # Define los pasos que el bot seguirá cuando se active esta regla.
-    - intent: saludar       # El usuario tiene la intención de saludar (intent saludar detectado).
-    - action: utter_saludo  # El bot responde con el mensaje definido en "utter_saludo".
-
-- rule: regla para despedida  # Nombre de la regla que se activa cuando el usuario se despide.
+- rule: Responder a saludo
   steps:
-    - intent: despedirse      # El usuario tiene la intención de despedirse.
-    - action: utter_despedida # El bot responde con el mensaje definido en "utter_despedida".
+    - intent: saludar
+    - action: utter_saludo
 
-- rule: regla para pedir informacion  # Nombre de la regla para cuando el usuario pide información.
+- rule: Responder a despedida
   steps:
-    - intent: pedir_informacion # El usuario solicita información (intent pedir_informacion).
-    - action: utter_informacion # El bot responde con el mensaje definido en "utter_informacion".
+    - intent: despedirse
+    - action: utter_despedida
 
-- rule: regla para pedir ayuda  # Nombre de la regla que maneja la solicitud de ayuda por parte del usuario.
+- rule: Responder a agradecimiento
   steps:
-    - intent: pedir_ayuda # El usuario pide ayuda (intent pedir_ayuda detectado).
-    - action: utter_ayuda # El bot responde con el mensaje definido en "utter_ayuda".
+    - intent: agradecer
+    - action: utter_agradecer
 
-- rule: regla para preguntar cómo estás  # Regla para cuando el usuario pregunta cómo está el bot.
+- rule: Responder información general Cámara
   steps:
-    - intent: preguntar_estado        # El usuario tiene la intención de preguntar cómo está el bot.
-    - action: utter_preguntar_estado  # El bot responde con el mensaje definido en "utter_preguntar_estado".
+    - intent: info_camara_barranquilla
+    - action: utter_info_camara_barranquilla
 
-- rule: regla para responder bien  # Regla que maneja la respuesta del usuario indicando que está bien.
+- rule: Responder servicios Cámara
   steps:
-    - intent: responder_bien        # El usuario responde que está bien (intent responder_bien).
-    - action: utter_responder_bien  # El bot responde con el mensaje definido en "utter_responder_bien".
+    - intent: servicios_camara
+    - action: utter_servicios_camara
 
-- rule: regla para responder mal  # Regla que maneja la respuesta del usuario indicando que está mal.
+- rule: Responder horarios
   steps:
-    - intent: responder_mal          # El usuario responde que está mal (intent responder_mal).
-    - action: utter_responder_mal    # El bot responde con el mensaje definido en "utter_responder_mal".
+    - intent: horarios_atencion
+    - action: utter_horarios_atencion
+
+- rule: Responder ubicación
+  steps:
+    - intent: ubicacion_camara
+    - action: utter_ubicacion_camara
+
+- rule: Responder contacto
+  steps:
+    - intent: contacto_camara
+    - action: utter_contacto_camara
+
+- rule: Responder registro empresa
+  steps:
+    - intent: registro_empresa
+    - action: utter_registro_empresa
+
+- rule: Responder renovación matrícula
+  steps:
+    - intent: renovacion_matricula
+    - action: utter_renovacion_matricula
+
+- rule: Responder certificado existencia
+  steps:
+    - intent: certificado_existencia
+    - action: utter_certificado_existencia
+
+- rule: Responder costos
+  steps:
+    - intent: costo_servicios
+    - action: utter_costo_servicios
+
+- rule: Responder según tipo de servicio mencionado
+  steps:
+    - intent: mencionar_servicio
+    - action: action_responder_servicio
